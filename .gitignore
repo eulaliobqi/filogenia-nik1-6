@@ -1,0 +1,15 @@
+results*/
+work*/
+.nextflow*
+__pycache__/
+*.pyc
+test/*.faa
+test/*.nwk
+test/*.map
+test/*.out
+test/*.st
+test/*.aln
+test/*.tsv
+test/*.txt
+test/fp/
+test/*.stats

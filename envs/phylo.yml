@@ -1,0 +1,18 @@
+name: nik-phylo
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - dendropy
+  - biopython
+  - mafft
+  - muscle>=5
+  - clipkit
+  - iqtree=2.3.6
+  - fasttree
+  - diamond
+  - hmmer
+  - seqkit
+  - generax
+  - openmpi
+  - curl
+  - gzip

@@ -1,0 +1,9 @@
+species,group,proteome,gene_regex,gene_map
+Marchantia_polymorpha,bryophyte,https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/plants/fasta/marchantia_polymorpha/pep/Marchantia_polymorpha.MpTak1_v7.1.pep.all.fa.gz,gene:(\S+),
+Physcomitrium_patens,bryophyte,https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/plants/fasta/physcomitrium_patens/pep/Physcomitrium_patens.Phypa_V3.pep.all.fa.gz,gene:(\S+),
+Selaginella_moellendorffii,lycophyte,https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/plants/fasta/selaginella_moellendorffii/pep/Selaginella_moellendorffii.v1.0.pep.all.fa.gz,gene:(\S+),
+Amborella_trichopoda,ANA,https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/plants/fasta/amborella_trichopoda/pep/Amborella_trichopoda.AMTR1.0.pep.all.fa.gz,gene:(\S+),
+Oryza_sativa,monocot,https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/plants/fasta/oryza_sativa/pep/Oryza_sativa.IRGSP-1.0.pep.all.fa.gz,gene:(\S+),
+Arabidopsis_thaliana,rosid,https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/plants/fasta/arabidopsis_thaliana/pep/Arabidopsis_thaliana.TAIR10.pep.all.fa.gz,gene:(\S+),
+Solanum_lycopersicum,asterid,https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/036/512/215/GCF_036512215.1_SLM_r2.1/GCF_036512215.1_SLM_r2.1_protein.faa.gz,none,https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/036/512/215/GCF_036512215.1_SLM_r2.1/GCF_036512215.1_SLM_r2.1_feature_table.txt.gz
+Solanum_tuberosum,asterid,https://ftp.ebi.ac.uk/ensemblgenomes/pub/current/plants/fasta/solanum_tuberosum/pep/Solanum_tuberosum.SolTub_3.0.pep.all.fa.gz,gene:(\S+),
