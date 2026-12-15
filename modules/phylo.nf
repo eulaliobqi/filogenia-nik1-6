@@ -81,7 +81,8 @@ process SPLIT_REGIONS {
     """
 }
 
-process IQTREE {
+// Matriz de referencia: ModelFinder completo (so aqui) + UFBoot2/SH-aLRT.
+process IQTREE_MF {
     tag "${name}"
     label 'heavy'
     publishDir { "${params.outdir}/05_trees/${name}" }, mode: 'copy'
@@ -100,10 +101,35 @@ process IQTREE {
     """
     set -euo pipefail
     OG=\$(paste -sd, ${og})
-    ${params.iqtree_bin} -s ${aln} -m MFP -mset ${params.mset} ${madd} -B ${params.ufboot} --alrt ${params.alrt} --bnni \\
-        -T AUTO --threads-max ${task.cpus} -o "\$OG" --seed ${params.seed} --prefix ${name}
+    ${params.iqtree_bin} -s ${aln} -m MFP -mset ${params.mset} --mrate ${params.mrate} --cmax ${params.cmax} ${madd} \\
+        -B ${params.ufboot} --alrt ${params.alrt} --bnni -T ${task.cpus} -o "\$OG" --seed ${params.seed} --prefix ${name}
     awk -F': ' '/Best-fit model according to BIC/ {print \$2; exit}' ${name}.iqtree > ${name}.model.txt
     test -s ${name}.model.txt
+    python3 ${projectDir}/bin/check_names.py ${aln} ${name}.treefile
+    """
+}
+
+// Demais matrizes: reaproveitam o modelo da matriz de referencia (sem novo ModelFinder).
+process IQTREE_FIXED {
+    tag "${name}"
+    label 'heavy'
+    publishDir { "${params.outdir}/05_trees/${name}" }, mode: 'copy'
+
+    input:
+    tuple val(name), path(aln), path(og), path(model)
+
+    output:
+    tuple val(name), path("${name}.treefile"), path(aln), path(og), path(model), emit: res
+    path "${name}.iqtree"
+    path "${name}.log"
+    path "${name}.contree"
+
+    script:
+    """
+    set -euo pipefail
+    OG=\$(paste -sd, ${og})
+    ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -B ${params.ufboot} --alrt ${params.alrt} --bnni \\
+        -T ${task.cpus} -o "\$OG" --seed ${params.seed} --prefix ${name}
     python3 ${projectDir}/bin/check_names.py ${aln} ${name}.treefile
     """
 }
@@ -125,7 +151,7 @@ process IQTREE_BS {
     """
     set -euo pipefail
     OG=\$(paste -sd, ${og})
-    ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -b ${params.std_bootstrap} -T AUTO --threads-max ${task.cpus} \\
+    ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -b ${params.std_bootstrap} -T ${task.cpus} \\
         -o "\$OG" --seed ${params.seed} --prefix ${name}_bs
     """
 }
@@ -156,7 +182,7 @@ t = open("${tree}").read()
 open("start.nwk", "w").write(re.sub(r"[)][0-9.eE+/-]+:", "):", t))   # tira rotulos de suporte
 open("families.txt", "w").write("[FAMILIES]\\n- ${name}\\nstarting_gene_tree = start.nwk\\nalignment = ${aln}\\nmapping = mapping.txt\\nsubst_model = ${params.generax_model}\\n")
 PY
-    mpiexec -np ${task.cpus} generax -f families.txt -s ${species_tree} -p gx --rec-model UndatedDL --strategy SPR --max-spr-radius 5
+    mpiexec -np ${Math.min(task.cpus as int, 8)} generax -f families.txt -s ${species_tree} -p gx --rec-model UndatedDL --strategy SPR --max-spr-radius 5
     cp \$(find gx -name geneTree.newick | head -n 1) ${name}.generax.nwk
     """
 }
@@ -173,6 +199,7 @@ process CALL_ORTHOLOGS {
     path "${label}_by_query.tsv"
     path "${label}_matrix.tsv"
     path "${label}_unassigned.tsv"
+    path "${label}_role_changes.tsv"
 
     script:
     """
@@ -194,7 +221,7 @@ process CONSTRAINED_ML {
     """
     set -euo pipefail
     OG=\$(paste -sd, ${og})
-    ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -g ${constraint} -T AUTO --threads-max ${task.cpus} \\
+    ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -g ${constraint} -T ${task.cpus} \\
         -o "\$OG" --seed ${params.seed} --prefix ${cname}
     """
 }
@@ -214,6 +241,6 @@ process AU_TEST {
     """
     set -euo pipefail
     cat ${tree} ${constrained} > all.trees
-    ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -z all.trees -n 0 -zb 10000 -au -T AUTO --threads-max ${task.cpus} --prefix au
+    ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -z all.trees -n 0 -zb 10000 -au -T ${task.cpus} --prefix au
     """
 }

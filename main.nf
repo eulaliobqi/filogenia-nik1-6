@@ -2,7 +2,7 @@ nextflow.enable.dsl = 2
 
 include { PREP_PROTEOME ; BUSCO ; BUSCO_SUMMARY ; BUILD_HMM ; SEARCH_DIAMOND ; SEARCH_HMM ; MERGE_CANDIDATES ;
           BROAD_ALIGN ; TRIM ; FASTTREE ; EXTRACT_CLADE } from './modules/clade.nf'
-include { FINAL_PREP ; ALIGN_LINSI ; ALIGN_MUSCLE ; SPLIT_REGIONS ; IQTREE ; IQTREE_BS ; GENERAX ;
+include { FINAL_PREP ; ALIGN_LINSI ; ALIGN_MUSCLE ; SPLIT_REGIONS ; IQTREE_MF ; IQTREE_FIXED ; IQTREE_BS ; GENERAX ;
           CALL_ORTHOLOGS ; CONSTRAINED_ML ; AU_TEST } from './modules/phylo.nf'
 
 // Etapa 1:  nextflow run main.nf --stage clade -profile server
@@ -93,10 +93,13 @@ workflow PHYLO {
     all_mats = trimmed.mix(raw)
         .combine(FINAL_PREP.out.og_far).combine(FINAL_PREP.out.og_near)
         .map { n, f, ofar, onear -> tuple(n, f, n.contains('near') ? onear : ofar) }
-    IQTREE(all_mats)
-
-    // matriz de referencia para ortologia / bootstrap padrao / GeneRax / testes de topologia
-    ref = IQTREE.out.res.filter { r -> r[0] == 'full_near_trim' }
+    // ModelFinder so na matriz de referencia; as demais reaproveitam o modelo escolhido
+    ref_mat = all_mats.filter { n, f, og -> n == 'full_near_trim' }
+    IQTREE_MF(ref_mat)
+    ref = IQTREE_MF.out.res
+    other_mats = all_mats.filter { n, f, og -> n != 'full_near_trim' }
+        .combine(IQTREE_MF.out.res.map { n, t, a, o, m -> m })
+    IQTREE_FIXED(other_mats)
     if (params.std_bootstrap > 0) { IQTREE_BS(ref) }
 
     orth_iq = ref.map { n, tree, aln, og, model -> tuple('iqtree', tree, 'serk') }

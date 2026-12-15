@@ -19,18 +19,31 @@ far = [l for l, r in role.items() if r == "far"]
 present_far = [l for l in far if tree.find_node_with_taxon_label(l)]
 if present_far: tree.prune_taxa_with_labels(present_far)
 tree.encode_bipartitions()
+changes = []
 if a.root_mode == "serk":
-    # enraiza na aresta que isola EXATAMENTE os SERK (um lado = conjunto SERK); se nao existir, aborta
-    serk = {l for l, r in role.items() if r == "serk" and tree.find_node_with_taxon_label(l)}
+    # o clado SERK e definido PELA PROPRIA ARVORE: menor lado de aresta que contem as 5 SERK de Arabidopsis
+    # e nenhuma NIK/CIK de Arabidopsis. Os papeis vindos da arvore ampla sao corrigidos (e registrados).
+    serk_q = [l for l in role if l.startswith("Arabidopsis_thaliana|SERK")]
+    nik_q = [l for l in role if l.startswith("Arabidopsis_thaliana|NIK")]
     alll = {n.taxon.label for n in tree.leaf_node_iter()}
-    target = None
+    best = None
     for n in tree.postorder_node_iter():
         if n.parent_node is None: continue
         ls = {x.taxon.label for x in n.leaf_iter()}
-        if ls == serk or ls == alll - serk: target = n; break
-    if target is None:
-        sys.exit("ERRO: nenhuma aresta isola exatamente os SERK (nao monofileticos ou misturados com outros papeis)")
-    tree.reroot_at_edge(target.edge, update_bipartitions=True)
+        for side in (ls, alll - ls):
+            if set(serk_q) <= side and not (set(nik_q) & side) and (best is None or len(side) < len(best[0])):
+                best = (side, n)
+    if best is None:
+        sys.exit("ERRO: as SERK de Arabidopsis nao formam clado separado das NIK/CIK de Arabidopsis nesta arvore")
+    side, node = best
+    for l in sorted(side):
+        if role.get(l) != "serk": changes.append((l, role.get(l), "serk")); role[l] = "serk"
+    for l in sorted(alll - side):
+        if role.get(l) == "serk": changes.append((l, "serk", "other_lrrii")); role[l] = "other_lrrii"
+    tree.reroot_at_edge(node.edge, update_bipartitions=True)
+with open(a.out + "_role_changes.tsv", "w") as o:
+    o.write("leaf\trole_arvore_ampla\trole_nesta_arvore\n")
+    for l, r0, r1 in changes: o.write(f"{l}\t{r0}\t{r1}\n")
 tree.encode_bipartitions()
 
 species = {}
