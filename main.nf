@@ -100,7 +100,7 @@ workflow PHYLO {
     other_mats = all_mats.filter { n, f, og -> n != 'full_near_trim' }
         .combine(IQTREE_MF.out.res.map { n, t, a, o, m -> m })
     IQTREE_FIXED(other_mats)
-    if (params.std_bootstrap > 0) { IQTREE_BS(ref) }
+    if ((params.std_bootstrap as int) > 0) { IQTREE_BS(ref) }   // `as int`: --std_bootstrap 0 chega como texto e `"0" > 0` passava
 
     orth_iq = ref.map { n, tree, aln, og, model -> tuple('iqtree', tree, 'serk') }
     if (params.species_tree) {
@@ -110,7 +110,7 @@ workflow PHYLO {
     } else {
         orth_gx = channel.empty()
     }
-    CALL_ORTHOLOGS(orth_iq.mix(orth_gx), FINAL_PREP.out.roles.first())
+    CALL_ORTHOLOGS(orth_iq.mix(orth_gx), FINAL_PREP.out.roles)
 
     if (params.constraints_dir) {
         cons = channel.fromPath("${params.constraints_dir}/*.nwk", checkIfExists: true)

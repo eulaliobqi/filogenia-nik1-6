@@ -136,7 +136,7 @@ process IQTREE_FIXED {
 
 process IQTREE_BS {
     tag "${name}"
-    label 'heavy'
+    cpus 4
     publishDir { "${params.outdir}/05_trees/${name}_stdboot" }, mode: 'copy'
 
     input:
@@ -150,15 +150,14 @@ process IQTREE_BS {
     script:
     """
     set -euo pipefail
-    OG=\$(paste -sd, ${og})
     ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -b ${params.std_bootstrap} -T ${task.cpus} \\
-        -o "\$OG" --seed ${params.seed} --prefix ${name}_bs
+        --seed ${params.seed} --prefix ${name}_bs
     """
 }
 
 process GENERAX {
     tag "${name}"
-    label 'heavy'
+    cpus 2
     publishDir "${params.outdir}/06_reconciliation", mode: 'copy'
 
     input:
@@ -182,8 +181,9 @@ t = open("${tree}").read()
 open("start.nwk", "w").write(re.sub(r"[)][0-9.eE+/-]+:", "):", t))   # tira rotulos de suporte
 open("families.txt", "w").write("[FAMILIES]\\n- ${name}\\nstarting_gene_tree = start.nwk\\nalignment = ${aln}\\nmapping = mapping.txt\\nsubst_model = ${params.generax_model}\\n")
 PY
-    mpiexec -np ${Math.min(task.cpus as int, 8)} generax -f families.txt -s ${species_tree} -p gx --rec-model UndatedDL --strategy SPR --max-spr-radius 5
+    ${params.generax_bin} -f families.txt -s ${species_tree} -p gx --rec-model UndatedDL --strategy SPR --max-spr-radius 5
     cp \$(find gx -name geneTree.newick | head -n 1) ${name}.generax.nwk
+    python3 ${projectDir}/bin/check_names.py ${aln} ${name}.generax.nwk
     """
 }
 

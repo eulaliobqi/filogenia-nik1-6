@@ -12,7 +12,5 @@ dependencies:
   - diamond
   - hmmer
   - seqkit
-  - generax
-  - openmpi
   - curl
   - gzip
