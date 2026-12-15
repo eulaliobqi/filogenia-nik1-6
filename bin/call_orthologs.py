@@ -6,6 +6,7 @@ Um gene que e ortologo de >1 query e reportado como co-ortologo (NAO e forcado a
 --root-mode serk: poda grupos externos distantes e enraiza acima do MRCA dos SERK; given: usa a raiz do arquivo."""
 import argparse, csv, sys
 import dendropy
+from support_reroot import reroot_keep_support   # reenraiza sem deslocar os suportes
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--tree", required=True); ap.add_argument("--roles", required=True)
@@ -40,7 +41,7 @@ if a.root_mode == "serk":
         if role.get(l) != "serk": changes.append((l, role.get(l), "serk")); role[l] = "serk"
     for l in sorted(alll - side):
         if role.get(l) == "serk": changes.append((l, "serk", "other_lrrii")); role[l] = "other_lrrii"
-    tree.reroot_at_edge(node.edge, update_bipartitions=True)
+    reroot_keep_support(tree, node.edge)
 with open(a.out + "_role_changes.tsv", "w") as o:
     o.write("leaf\trole_arvore_ampla\trole_nesta_arvore\n")
     for l, r0, r1 in changes: o.write(f"{l}\t{r0}\t{r1}\n")

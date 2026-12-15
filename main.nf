@@ -83,12 +83,12 @@ workflow PHYLO {
     // matrizes: full (trim e raw), ecd e quinase por conjunto
     regions = SPLIT_REGIONS.out.regions
     full_trim = aln_named.map { n, f -> tuple("full_${n}_trim".toString(), f, params.trim_mode) }
-    ecd_trim = regions.map { n, e, k -> tuple("ecd_${n}_trim".toString(), e, params.trim_mode) }
+    // ECD so faz sentido sem os grupos externos distantes (LRR muito diferentes): nem aparar ecd_far*
+    ecd_trim = regions.filter { n, e, k -> !n.startsWith('far') }.map { n, e, k -> tuple("ecd_${n}_trim".toString(), e, params.trim_mode) }
     kin_trim = regions.map { n, e, k -> tuple("kin_${n}_trim".toString(), k, params.trim_mode) }
     TRIM(full_trim.mix(ecd_trim, kin_trim))
 
-    // ECD so faz sentido sem os grupos externos distantes (LRR muito diferentes): descarta ecd_far*
-    trimmed = TRIM.out.filter { n, f -> !n.startsWith('ecd_far') }
+    trimmed = TRIM.out
     raw = aln_named.filter { n, f -> n == 'far' }.map { n, f -> tuple('full_far_raw', f) }
     all_mats = trimmed.mix(raw)
         .combine(FINAL_PREP.out.og_far).combine(FINAL_PREP.out.og_near)

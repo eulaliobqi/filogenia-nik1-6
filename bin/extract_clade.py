@@ -4,6 +4,7 @@ LRR-RLK II (MRCA dos 11 queries NIK/CIK + SERK), valida monofilia e emite membro
 NADA e descartado automaticamente: ramos longos so sao sinalizados."""
 import argparse, csv, statistics, sys
 import dendropy
+from support_reroot import reroot_keep_support   # reenraiza sem deslocar os suportes
 
 def read_fasta(path):
     d, name, buf = {}, None, []
@@ -37,7 +38,7 @@ leaf = {n.taxon.label: n for n in tree.leaf_node_iter()}
 miss_t = [k for k in roles if k not in leaf]
 if miss_t: sys.exit(f"ERRO: queries ausentes da arvore: {miss_t}")
 root_leaf = "Arabidopsis_thaliana|" + a.root_on
-tree.reroot_at_edge(leaf[root_leaf].edge, update_bipartitions=False)
+reroot_keep_support(tree, leaf[root_leaf].edge)
 tree.encode_bipartitions()
 
 def mrca(labels): return tree.mrca(taxon_labels=labels)
