@@ -100,7 +100,7 @@ process IQTREE_MF {
     def madd = params.madd ? "-madd ${params.madd}" : ''
     """
     set -euo pipefail
-    OG=\$(paste -sd, ${og})
+    OG=\$(python3 ${projectDir}/bin/filter_og.py ${aln} ${og})
     ${params.iqtree_bin} -s ${aln} -m MFP -mset ${params.mset} --mrate ${params.mrate} --cmax ${params.cmax} ${madd} \\
         -B ${params.ufboot} --alrt ${params.alrt} --bnni -T ${task.cpus} -o "\$OG" --seed ${params.seed} --prefix ${name}
     awk -F': ' '/Best-fit model according to BIC/ {print \$2; exit}' ${name}.iqtree > ${name}.model.txt
@@ -127,10 +127,36 @@ process IQTREE_FIXED {
     script:
     """
     set -euo pipefail
-    OG=\$(paste -sd, ${og})
+    OG=\$(python3 ${projectDir}/bin/filter_og.py ${aln} ${og})
     ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -B ${params.ufboot} --alrt ${params.alrt} --bnni \\
         -T ${task.cpus} -o "\$OG" --seed ${params.seed} --prefix ${name}
     python3 ${projectDir}/bin/check_names.py ${aln} ${name}.treefile
+    """
+}
+
+process IQTREE_FIXED_CLEAN {
+    tag "${name}"
+    label 'heavy'
+    publishDir { "${params.outdir}/05_trees/${name}" }, mode: 'copy'
+
+    input:
+    tuple val(name), path(aln), path(og), path(model)
+
+    output:
+    tuple val(name), path("${name}.treefile"), path(aln), path(og), path(model), emit: res
+    path "${name}.iqtree"
+    path "${name}.log"
+    path "${name}.contree"
+
+    script:
+    // So para matrizes com sequencias so-gap apos o ClipKIT (params.drop_empty): remove-as antes do IQ-TREE.
+    """
+    set -euo pipefail
+    python3 ${projectDir}/bin/drop_empty.py ${aln} ${name}.clean.faa
+    OG=\$(python3 ${projectDir}/bin/filter_og.py ${name}.clean.faa ${og})
+    ${params.iqtree_bin} -s ${name}.clean.faa -m \$(cat ${model}) -B ${params.ufboot} --alrt ${params.alrt} --bnni \\
+        -T ${task.cpus} -o "\$OG" --seed ${params.seed} --prefix ${name}
+    python3 ${projectDir}/bin/check_names.py ${name}.clean.faa ${name}.treefile
     """
 }
 
@@ -220,7 +246,7 @@ process CONSTRAINED_ML {
     script:
     """
     set -euo pipefail
-    OG=\$(paste -sd, ${og})
+    OG=\$(python3 ${projectDir}/bin/filter_og.py ${aln} ${og})
     ${params.iqtree_bin} -s ${aln} -m \$(cat ${model}) -g ${constraint} -T ${task.cpus} \\
         -o "\$OG" --seed ${params.seed} --prefix ${cname}
     """

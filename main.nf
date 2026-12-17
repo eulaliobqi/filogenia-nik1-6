@@ -2,7 +2,7 @@ nextflow.enable.dsl = 2
 
 include { PREP_PROTEOME ; BUSCO ; BUSCO_SUMMARY ; BUILD_HMM ; SEARCH_DIAMOND ; SEARCH_HMM ; MERGE_CANDIDATES ;
           BROAD_ALIGN ; TRIM ; FASTTREE ; EXTRACT_CLADE } from './modules/clade.nf'
-include { FINAL_PREP ; ALIGN_LINSI ; ALIGN_MUSCLE ; SPLIT_REGIONS ; IQTREE_MF ; IQTREE_FIXED ; IQTREE_BS ; GENERAX ;
+include { FINAL_PREP ; ALIGN_LINSI ; ALIGN_MUSCLE ; SPLIT_REGIONS ; IQTREE_MF ; IQTREE_FIXED ; IQTREE_FIXED_CLEAN ; IQTREE_BS ; GENERAX ;
           CALL_ORTHOLOGS ; CONSTRAINED_ML ; AU_TEST } from './modules/phylo.nf'
 
 // Etapa 1:  nextflow run main.nf --stage clade -profile server
@@ -99,7 +99,11 @@ workflow PHYLO {
     ref = IQTREE_MF.out.res
     other_mats = all_mats.filter { n, f, og -> n != 'full_near_trim' }
         .combine(IQTREE_MF.out.res.map { n, t, a, o, m -> m })
-    IQTREE_FIXED(other_mats)
+    // matrizes com sequencias so-gap apos o ClipKIT (params.drop_empty) vao para um processo proprio
+    // (processo separado para nao invalidar o cache das demais: o Nextflow inclui o texto-fonte do processo no hash)
+    drop_names = (params.drop_empty ?: '').tokenize(',')
+    IQTREE_FIXED(other_mats.filter { n, f, og, m -> !(n in drop_names) })
+    IQTREE_FIXED_CLEAN(other_mats.filter { n, f, og, m -> n in drop_names })
     if ((params.std_bootstrap as int) > 0) { IQTREE_BS(ref) }   // `as int`: --std_bootstrap 0 chega como texto e `"0" > 0` passava
 
     orth_iq = ref.map { n, tree, aln, og, model -> tuple('iqtree', tree, 'serk') }
