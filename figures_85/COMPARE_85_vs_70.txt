@@ -1,0 +1,49 @@
+[85%] espécies=30 n_clade=424 ingroup=187 serk=117 outros_lrrii=120 sup_ingroup=0.926 sup_serk=0.738
+[70%] espécies=34 n_clade=367 ingroup=215 serk=130 outros_lrrii=22 sup_ingroup=0.991 sup_serk=0.993
+
+Espécies só em 70%: Asparagus_officinalis(ing=6), Dioscorea_rotundata(ing=5), Oryza_sativa(ing=4), Solanum_tuberosum(ing=7)
+Espécies só em 85%: -
+
+Cópias ingroup diferentes (85 -> 70):
+  Brachypodium_distachyon: 5 -> 6
+  Hordeum_vulgare: 5 -> 6
+  Setaria_italica: 5 -> 6
+  Sorghum_bicolor: 5 -> 6
+  Triticum_aestivum: 15 -> 16
+  Zea_mays: 7 -> 8
+
+Matriz de ortólogos (30 espécies comuns x 6 NIK): idêntico=170, diferente=10
+   Aquilegia_coerulea NIK1_CIK5 PIA63371.1;PIA63372.1;PIA63373.1;PIA63374.1 PIA57539.1;PIA57540.1;PIA63371.1;PIA63372.1;PIA63373.1;PIA63374.1
+   Aquilegia_coerulea NIK2_CIK6 - PIA57539.1;PIA57540.1;PIA63371.1;PIA63372.1;PIA63373.1;PIA63374.1
+   Brachypodium_distachyon NIK3_CIK1 KQK02913 KQK02913;PNT71714
+   Hordeum_vulgare NIK3_CIK1 HORVU.MOREX.r3.3HG0233610.1 HORVU.MOREX.r3.1HG0026870.1;HORVU.MOREX.r3.3HG0233610.1
+   Papaver_somniferum NIK1_CIK5 - RZC58392;RZC61078
+   Papaver_somniferum NIK2_CIK6 - RZC58392;RZC61078
+   Setaria_italica NIK3_CIK1 KQL04596 KQL04596;KQL13776
+   Sorghum_bicolor NIK3_CIK1 EES02381 EES02381;KXG21439
+   Triticum_aestivum NIK3_CIK1 TraesCS3A02G091100.1;TraesCS3B02G106100.1;TraesCS3D02G091000.2 TraesCS1D02G116300.1;TraesCS3A02G091100.1;TraesCS3B02G106100.1;TraesCS3D02G091000.2
+   Zea_mays NIK3_CIK1 Zm00001eb122920_P002;Zm00001eb336730_P001 Zm00001eb122920_P002;Zm00001eb336730_P001;Zm00001eb345790_P001
+
+Ortólogos nas espécies novas (70%):
+  Asparagus_officinalis: NIK1=ONK69421;ONK79389 | NIK2=ONK69421;ONK79389 | NIK3=ONK66227;ONK81215 | NIK4=ONK66863 | NIK5=ONK69705 | NIK6=ONK69705
+  Dioscorea_rotundata: NIK1=DRNTG_00806.1;DRNTG_23352.1 | NIK2=DRNTG_00806.1;DRNTG_23352.1 | NIK3=DRNTG_04166.1 | NIK4=DRNTG_31907.1 | NIK5=DRNTG_21055.1 | NIK6=DRNTG_21055.1
+  Oryza_sativa: NIK1=Os06t0274500-01 | NIK2=Os06t0274500-01 | NIK3=Os01t0171000-01 | NIK4=Os02t0236100-01 | NIK5=Os08t0442700-01 | NIK6=Os08t0442700-01
+  Solanum_tuberosum: NIK1=PGSC0003DMT400026062 | NIK2=PGSC0003DMT400007454;PGSC0003DMT400019446 | NIK3=PGSC0003DMT400019924;PGSC0003DMT400035086 | NIK4=PGSC0003DMT400073093 | NIK5=PGSC0003DMT400028991 | NIK6=PGSC0003DMT400028991
+
+[85%] mudanças de papel vs árvore ampla: 1; não atribuídos: 118
+
+[70%] mudanças de papel vs árvore ampla: 1; não atribuídos: 16
+
+Suporte (UFBoot) por matriz  [85 | 70]
+matriz                   NIK (clado)                NIK3+NIK4                  NIK1/2+NIK5/6              RF_norm(85,70)
+full_near_trim           mono 100 | mono 100        mono 90 | mono 78          mono 100 | mono 100        0.087 (326 folhas)
+full_near_muscle_trim    mono 100 | mono 100        mono 85 | mono 80          mono 100 | mono 100        0.121 (326 folhas)
+full_far_trim            mono 100 | mono 100        mono 91 | mono 83          mono 100 | mono 100        0.067 (331 folhas)
+full_far_muscle_trim     mono 100 | mono 93         mono 86 | mono 74          mono 100 | mono 100        0.128 (331 folhas)
+full_far_raw             mono 100 | mono 100        mono 90 | mono 83          mono 100 | mono 100        0.095 (331 folhas)
+ecd_near_trim            mono 97 | mono 99          mono 68 | mono 72          mono 78 | mono 93          0.166 (322 folhas)
+ecd_near_muscle_trim     mono 68 | mono 97          mono 51 | mono 64          mono 85 | mono 93          0.269 (323 folhas)
+kin_near_trim            mono 97 | mono 95          mono 90 | mono 88          mono 99 | mono 100         0.198 (326 folhas)
+kin_near_muscle_trim     mono 95 | mono 95          mono 91 | mono 84          mono 66 | mono 100         0.183 (326 folhas)
+kin_far_trim             mono 96 | mono 95          mono 88 | mono 88          mono 31 | mono 99          0.274 (331 folhas)
+kin_far_muscle_trim      mono 94 | mono 97          mono 84 | mono 84          mono 98 | mono 100         0.229 (331 folhas)

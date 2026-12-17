@@ -1,0 +1,12 @@
+matrix	full_near_trim	full_near_muscle_trim	full_far_trim	full_far_muscle_trim	full_far_raw	ecd_near_trim	ecd_near_muscle_trim	kin_near_trim	kin_near_muscle_trim	kin_far_trim	kin_far_muscle_trim
+full_near_trim	0.000	0.139	0.070	0.134	0.089	0.307	0.362	0.362	0.365	0.374	0.362
+full_near_muscle_trim	0.139	0.000	0.137	0.065	0.108	0.326	0.362	0.372	0.353	0.381	0.367
+full_far_trim	0.070	0.137	0.000	0.141	0.041	0.326	0.369	0.374	0.367	0.384	0.369
+full_far_muscle_trim	0.134	0.065	0.141	0.000	0.115	0.324	0.360	0.384	0.362	0.388	0.372
+full_far_raw	0.089	0.108	0.041	0.115	0.000	0.331	0.374	0.374	0.362	0.384	0.372
+ecd_near_trim	0.307	0.326	0.326	0.324	0.331	0.000	0.307	0.511	0.511	0.520	0.506
+ecd_near_muscle_trim	0.362	0.362	0.369	0.360	0.374	0.307	0.000	0.542	0.540	0.552	0.537
+kin_near_trim	0.362	0.372	0.374	0.384	0.374	0.511	0.542	0.000	0.235	0.156	0.177
+kin_near_muscle_trim	0.365	0.353	0.367	0.362	0.362	0.511	0.540	0.235	0.000	0.221	0.175
+kin_far_trim	0.374	0.381	0.384	0.388	0.384	0.520	0.552	0.156	0.221	0.000	0.242
+kin_far_muscle_trim	0.362	0.367	0.369	0.372	0.372	0.506	0.537	0.177	0.175	0.242	0.000

@@ -1,0 +1,100 @@
+matrix	group	present	shalrt	ufboot	n_missing
+full_near_trim	NIK (clado)	True	100.0	100.0	0
+full_near_trim	SERK	True	99.0	99.0	0
+full_near_trim	NIK3+NIK4	True	92.0	90.0	0
+full_near_trim	NIK1/2+NIK5/6	True	99.9	100.0	0
+full_near_trim	NIK4	True	100.0	100.0	0
+full_near_trim	NIK3	True	99.9	100.0	0
+full_near_trim	NIK1/2	True	96.2	98.0	0
+full_near_trim	NIK5/6	True	100.0	100.0	0
+full_near_trim	NIK + 6 nao-sementes	True	100.0	100.0	0
+full_near_muscle_trim	NIK (clado)	True	99.7	100.0	0
+full_near_muscle_trim	SERK	True	99.5	99.0	0
+full_near_muscle_trim	NIK3+NIK4	True	91.5	85.0	0
+full_near_muscle_trim	NIK1/2+NIK5/6	True	100.0	100.0	0
+full_near_muscle_trim	NIK4	True	100.0	100.0	0
+full_near_muscle_trim	NIK3	True	99.3	100.0	0
+full_near_muscle_trim	NIK1/2	True	94.6	96.0	0
+full_near_muscle_trim	NIK5/6	True	100.0	100.0	0
+full_near_muscle_trim	NIK + 6 nao-sementes	True	99.7	100.0	0
+full_far_trim	NIK (clado)	True	99.9	100.0	0
+full_far_trim	SERK	True	98.5	100.0	0
+full_far_trim	NIK3+NIK4	True	89.9	91.0	0
+full_far_trim	NIK1/2+NIK5/6	True	100.0	100.0	0
+full_far_trim	NIK4	True	100.0	100.0	0
+full_far_trim	NIK3	True	99.9	100.0	0
+full_far_trim	NIK1/2	True	90.8	94.0	0
+full_far_trim	NIK5/6	True	100.0	100.0	0
+full_far_trim	NIK + 6 nao-sementes	True	99.9	100.0	0
+full_far_muscle_trim	NIK (clado)	True	99.5	100.0	0
+full_far_muscle_trim	SERK	True	99.9	100.0	0
+full_far_muscle_trim	NIK3+NIK4	True	90.7	86.0	0
+full_far_muscle_trim	NIK1/2+NIK5/6	True	99.9	100.0	0
+full_far_muscle_trim	NIK4	True	100.0	100.0	0
+full_far_muscle_trim	NIK3	True	99.8	100.0	0
+full_far_muscle_trim	NIK1/2	True	93.2	96.0	0
+full_far_muscle_trim	NIK5/6	True	100.0	100.0	0
+full_far_muscle_trim	NIK + 6 nao-sementes	True	99.5	100.0	0
+full_far_raw	NIK (clado)	True	100.0	100.0	0
+full_far_raw	SERK	True	99.6	100.0	0
+full_far_raw	NIK3+NIK4	True	90.3	90.0	0
+full_far_raw	NIK1/2+NIK5/6	True	99.9	100.0	0
+full_far_raw	NIK4	True	100.0	100.0	0
+full_far_raw	NIK3	True	99.9	100.0	0
+full_far_raw	NIK1/2	True	92.0	95.0	0
+full_far_raw	NIK5/6	True	100.0	100.0	0
+full_far_raw	NIK + 6 nao-sementes	True	100.0	100.0	0
+ecd_near_trim	NIK (clado)	False			1
+ecd_near_trim	SERK	False			1
+ecd_near_trim	NIK3+NIK4	True	82.6	68.0	1
+ecd_near_trim	NIK1/2+NIK5/6	False			0
+ecd_near_trim	NIK4	True	100.0	100.0	0
+ecd_near_trim	NIK3	True	99.5	100.0	1
+ecd_near_trim	NIK1/2	True	25.6	43.0	0
+ecd_near_trim	NIK5/6	False			0
+ecd_near_trim	NIK + 6 nao-sementes	False			1
+ecd_near_muscle_trim	NIK (clado)	False			1
+ecd_near_muscle_trim	SERK	False			2
+ecd_near_muscle_trim	NIK3+NIK4	False			1
+ecd_near_muscle_trim	NIK1/2+NIK5/6	False			0
+ecd_near_muscle_trim	NIK4	False			0
+ecd_near_muscle_trim	NIK3	False			1
+ecd_near_muscle_trim	NIK1/2	True	70.7	69.0	0
+ecd_near_muscle_trim	NIK5/6	False			0
+ecd_near_muscle_trim	NIK + 6 nao-sementes	False			1
+kin_near_trim	NIK (clado)	True	92.1	97.0	0
+kin_near_trim	SERK	True	97.4	99.0	0
+kin_near_trim	NIK3+NIK4	True	85.6	90.0	0
+kin_near_trim	NIK1/2+NIK5/6	True	98.3	99.0	0
+kin_near_trim	NIK4	True	100.0	100.0	0
+kin_near_trim	NIK3	True	81.4	85.0	0
+kin_near_trim	NIK1/2	True	87.8	70.0	0
+kin_near_trim	NIK5/6	True	98.9	99.0	0
+kin_near_trim	NIK + 6 nao-sementes	True	92.1	97.0	0
+kin_near_muscle_trim	NIK (clado)	True	92.3	95.0	0
+kin_near_muscle_trim	SERK	True	97.4	99.0	0
+kin_near_muscle_trim	NIK3+NIK4	True	90.0	91.0	0
+kin_near_muscle_trim	NIK1/2+NIK5/6	True	99.8	99.0	0
+kin_near_muscle_trim	NIK4	True	100.0	100.0	0
+kin_near_muscle_trim	NIK3	True	80.8	79.0	0
+kin_near_muscle_trim	NIK1/2	False			0
+kin_near_muscle_trim	NIK5/6	True	99.0	100.0	0
+kin_near_muscle_trim	NIK + 6 nao-sementes	True	92.3	95.0	0
+kin_far_trim	NIK (clado)	True	92.1	96.0	0
+kin_far_trim	SERK	True	98.2	97.0	0
+kin_far_trim	NIK3+NIK4	True	89.4	88.0	0
+kin_far_trim	NIK1/2+NIK5/6	True	99.7	99.0	0
+kin_far_trim	NIK4	True	100.0	100.0	0
+kin_far_trim	NIK3	True	82.6	88.0	0
+kin_far_trim	NIK1/2	False			0
+kin_far_trim	NIK5/6	True	98.8	99.0	0
+kin_far_trim	NIK + 6 nao-sementes	True	92.1	96.0	0
+kin_far_muscle_trim	NIK (clado)	True	94.0	94.0	0
+kin_far_muscle_trim	SERK	True	97.2	99.0	0
+kin_far_muscle_trim	NIK3+NIK4	True	85.2	84.0	0
+kin_far_muscle_trim	NIK1/2+NIK5/6	True	98.9	98.0	0
+kin_far_muscle_trim	NIK4	True	100.0	100.0	0
+kin_far_muscle_trim	NIK3	True	79.8	76.0	0
+kin_far_muscle_trim	NIK1/2	True	89.9	10.0	0
+kin_far_muscle_trim	NIK5/6	True	98.2	100.0	0
+kin_far_muscle_trim	NIK + 6 nao-sementes	True	94.0	94.0	0
