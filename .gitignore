@@ -13,3 +13,5 @@ test/*.tsv
 test/*.txt
 test/fp/
 test/*.stats
+res85/
+res70/
