@@ -1,0 +1,12 @@
+matrix	NIK (clado)	SERK*	NIK3+NIK4	NIK1/2+NIK5/6	NIK3	NIK4	NIK1/2	NIK5/6
+full_near_trim	100	100	78	100	100	100	98	100
+full_near_muscle_trim	100	100	80	100	99	100	99	100
+full_far_trim	100	100	83	100	100	100	98	100
+full_far_muscle_trim	93	100	74	100	99	100	98	100
+full_far_raw	100	100	83	100	100	100	97	100
+ecd_near_trim	99	61	72	93	80	100	48	100
+ecd_near_muscle_trim	97	ausente	64	93	70	100	77	99
+kin_near_trim	95	99	88	100	77	100	68	100
+kin_near_muscle_trim	95	99	84	100	86	100	72	99
+kin_far_trim	95	ausente	88	99	82	100	75	99
+kin_far_muscle_trim	97	ausente	84	100	84	100	74	99
