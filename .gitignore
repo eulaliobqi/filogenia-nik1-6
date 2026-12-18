@@ -15,3 +15,10 @@ test/fp/
 test/*.stats
 res85/
 res70/
+
+# figuras pesadas ou de sensibilidade: regeneráveis com analysis/figs_frontiers.py
+figures_frontiers*/*.tiff
+figures_frontiers*/Figure[0-9S]*[a-z].png
+figures_frontiers*/Figure4_*
+figures_frontiers*/Figure5_*
+figures_smoke/
